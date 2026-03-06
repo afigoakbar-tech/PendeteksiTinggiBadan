@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scanner Teman Pendek 🤏</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+margin:0;
+min-height:100vh;
+background:linear-gradient(135deg,#ffd6ec,#d6f0ff,#f0d6ff,#fff5cc);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow-y:auto;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:500px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+h1{
+font-family:'Fredoka';
+color:#ff5ab5;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+/* tombol */
+
+button{
+background:#ff7ac6;
+border:none;
+padding:12px 20px;
+border-radius:30px;
+color:white;
+font-size:16px;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(255,120,200,0.5);
+}
+
+button:hover{
+transform:scale(1.15) rotate(-2deg);
+background:#ff4fb2;
+box-shadow:0 0 20px #ff7ac6;
+}
+
+button:active{
+animation:bounce 0.4s;
+}
+
+@keyframes bounce{
+0%{transform:scale(1)}
+50%{transform:scale(0.9)}
+100%{transform:scale(1.1)}
+}
+
+button::after{
+content:"";
+position:absolute;
+width:0;
+height:0;
+background:rgba(255,255,255,0.6);
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+opacity:0;
+}
+
+button:active::after{
+width:200px;
+height:200px;
+opacity:1;
+transition:0.4s;
+}
+
+/* card */
+
+.card{
+margin-top:20px;
+padding:20px;
+border-radius:15px;
+background:#fff0fa;
+display:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:120px;
+animation:shake 2s infinite;
+}
+
+@keyframes shake{
+0%{transform:rotate(0)}
+25%{transform:rotate(5deg)}
+50%{transform:rotate(0)}
+75%{transform:rotate(-5deg)}
+100%{transform:rotate(0)}
+}
+
+.result{
+font-size:18px;
+font-weight:bold;
+color:#ff4fb2;
+}
+
+.meter{
+margin:10px 0;
+height:20px;
+background:#eee;
+border-radius:10px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+background:#ff7ac6;
+width:10%;
+transition:1s;
+}
+
+.rank{
+margin-top:10px;
+font-weight:bold;
+color:#ff5ab5;
+}
+
+/* confetti */
+
+.emoji{
+position:fixed;
+font-size:25px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Scanner Tinggi Badan🤏😂</h1>
+
+<input type="text" id="nama" placeholder="Masukkan nama teman">
+
+<button onclick="scan()">Scan Sekarang</button>
+
+<div class="card" id="hasil">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+
+<h2 id="namaHasil"></h2>
+
+<div class="meter">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="tinggi"></p>
+
+<p class="result" id="roast"></p>
+
+<p class="rank" id="ranking"></p>
+
+<button onclick="kirimWA()">Kirim ke WhatsApp</button>
+
+</div>
+
+</div>
+
+<script>
+
+function scan(){
+
+let namaInput=document.getElementById("nama").value;
+
+let nama=namaInput.toLowerCase();
+
+if(nama===""){
+alert("Isi dulu nama temannya 😆");
+return;
+}
+
+let roast;
+let tinggiRandom;
+
+/* khusus figo */
+
+if(nama==="afigo" || nama==="figo" || nama==="igo"){
+
+tinggiRandom=999;
+
+roast="🚨 ERROR SISTEM 🚨 Tinggi badan terlalu tinggi untuk diukur! Ini manusia atau tiang listrik?! 😂";
+
+document.getElementById("ranking").innerText="👑 Ranking: Manusia Tertinggi Se-Galaksi";
+
+}else{
+
+const roastList=[
+
+"Radar mendeteksi objek mini 🤏",
+
+"Scanner error... target terlalu kecil 😭",
+
+"Status: Kurcaci level pro 🧌",
+
+"Tinggi terdeteksi: setinggi botol minum 😂",
+
+"Analisis selesai: kamu cocok jadi maskot taman bermain 🎠",
+
+"Update sistem: kamu resmi anggota suku mini 😆",
+
+"Tinggi badan sedang buffering 📶"
+
+];
+
+roast=roastList[Math.floor(Math.random()*roastList.length)];
+
+tinggiRandom=Math.floor(Math.random()*80)+80;
+
+document.getElementById("ranking").innerText="🏆 Ranking: Top 1 Teman Terpendek Se-Galaksi";
+
+}
+
+let barWidth=tinggiRandom/2;
+
+document.getElementById("namaHasil").innerText=namaInput;
+
+document.getElementById("roast").innerText=roast;
+
+document.getElementById("tinggi").innerText="Perkiraan Tinggi: "+tinggiRandom+" cm";
+
+document.getElementById("bar").style.width=barWidth+"%";
+
+document.getElementById("hasil").style.display="block";
+
+confetti();
+
+}
+
+function kirimWA(){
+
+let nama=document.getElementById("namaHasil").innerText;
+
+let roast=document.getElementById("roast").innerText;
+
+let tinggi=document.getElementById("tinggi").innerText;
+
+let text=`Scanner Teman menemukan sesuatu 😂
+
+Nama: ${nama}
+${tinggi}
+Status: ${roast}`;
+
+let url="https://wa.me/6289601478773?text="+encodeURIComponent(text);
+
+window.open(url,"_blank");
+
+}
+
+function confetti(){
+
+for(let i=0;i<25;i++){
+
+let emoji=document.createElement("div");
+
+emoji.className="emoji";
+
+emoji.innerHTML=["😂","🤏","✨","⭐","🎉"][Math.floor(Math.random()*5)];
+
+emoji.style.left=Math.random()*100+"vw";
+
+emoji.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>emoji.remove(),6000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
